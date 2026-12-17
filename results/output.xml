@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.11.7 on win32)" generated="2026-12-17T14:47:13.335082" rpa="false" schemaversion="5">
+<suite id="s1" name="Api" source="c:\Users\PrasannavelanMadhava\OneDrive - Archimedis Digital\Documents\Python\Robot framework\Api">
+<suite id="s1-s1" name="Post" source="c:\Users\PrasannavelanMadhava\OneDrive - Archimedis Digital\Documents\Python\Robot framework\Api\post.robot">
+<test id="s1-s1-t1" name="post api" line="5">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-12-17T14:47:13.737381" level="INFO">Creating Session using : alias=my_session, url=https://petstore.swagger.io/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>my_session</arg>
+<arg>https://petstore.swagger.io/v2</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-12-17T14:47:13.735305" elapsed="0.002076"/>
+</kw>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-12-17T14:47:13.737381" level="INFO">${url} = ['tommy.jpg']</msg>
+<var>${url}</var>
+<arg>tommy.jpg</arg>
+<doc>Creates and returns a list containing the given items.</doc>
+<status status="PASS" start="2026-12-17T14:47:13.737381" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-17T14:47:13.737381" level="INFO">${body} = {'id': '102', 'name': 'Tommy', 'lastname': 'tommy', 'photoUrls': ['tommy.jpg'], 'status': 'available'}</msg>
+<var>${body}</var>
+<arg>id=102</arg>
+<arg>name=Tommy</arg>
+<arg>lastname=tommy</arg>
+<arg>photoUrls=${url}</arg>
+<arg>status=available</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-17T14:47:13.737381" elapsed="0.000000"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-12-17T14:47:14.871838" level="INFO">POST Request : url=https://petstore.swagger.io/v2/pet 
+ path_url=/v2/pet 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Length': '102', 'Content-Type': 'application/json'} 
+ body=b'{"id": "102", "name": "Tommy", "lastname": "tommy", "photoUrls": ["tommy.jpg"], "status": "available"}' 
+ </msg>
+<msg time="2026-12-17T14:47:14.874946" level="INFO">POST Response : url=https://petstore.swagger.io/v2/pet 
+ status=200, reason=OK 
+ headers={'Date': 'Thu, 17 Dec 2026 09:17:14 GMT', 'Content-Type': 'application/json', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, DELETE, PUT', 'Access-Control-Allow-Headers': 'Content-Type, api_key, Authorization', 'Server': 'Jetty(9.4.58.v20250814)'} 
+ body={"id":102,"name":"Tommy","photoUrls":["tommy.jpg"],"tags":[],"status":"available"} 
+ </msg>
+<msg time="2026-12-17T14:47:14.874946" level="INFO">C:\Users\PrasannavelanMadhava\AppData\Local\Programs\Python\Python311\Lib\site-packages\urllib3\connectionpool.py:1129: InsecureRequestWarning: Unverified HTTPS request is being made to host 'petstore.swagger.io'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/latest/advanced-usage.html#tls-warnings
+  warnings.warn(</msg>
+<msg time="2026-12-17T14:47:14.877517" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>my_session</arg>
+<arg>/pet</arg>
+<arg>json=${body}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-17T14:47:13.737381" elapsed="1.140136"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-12-17T14:47:14.880471" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${response.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-12-17T14:47:14.878459" elapsed="0.002012"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-17T14:47:14.880471" level="INFO">{'id': 102, 'name': 'Tommy', 'photoUrls': ['tommy.jpg'], 'tags': [], 'status': 'available'}</msg>
+<arg>${response.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-17T14:47:14.880471" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-12-17T14:47:13.712424" elapsed="1.172396"/>
+</test>
+<status status="PASS" start="2026-12-17T14:47:13.383413" elapsed="1.506702"/>
+</suite>
+<status status="PASS" start="2026-12-17T14:47:13.344757" elapsed="1.571415"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Api" id="s1" pass="1" fail="0" skip="0">Api</stat>
+<stat name="Post" id="s1-s1" pass="1" fail="0" skip="0">Api.Post</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

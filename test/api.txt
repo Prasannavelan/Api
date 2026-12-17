@@ -1,0 +1,15 @@
+documentation
+tags
+set suite variable
+set test variable 
+set global variable
+
+ISD-2026-12-0075
+
+
+Method	 Example		Purpose
+GET	Get employee	Read employee details
+POST	Create employee	Add new employee
+PUT	Update employee	Update employee details
+PATCH	Modify employee	Update selected fields
+DELETE	Delete employee	Remove employee
